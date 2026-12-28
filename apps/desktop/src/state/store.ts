@@ -283,6 +283,7 @@ export const CONTEXT_MENU: readonly CtxItem[] = [
   { get label() { return tr("ctx.rename"); }, actionId: "core.rename" },
   { get label() { return tr("ctx.copy_path"); }, actionId: "core.path.copy_files" },
   { get label() { return tr("ctx.terminal"); }, actionId: "core.terminal.open_folder" },
+  { get label() { return tr("ctx.treemap"); }, actionId: "core.disk_usage.treemap_cursor" },
   {},
   { get label() { return tr("ctx.info"); }, actionId: "core.file.info" },
 ];
@@ -4225,6 +4226,11 @@ export function createAppStore(backend: Backend, leftPath: string, rightPath: st
     /** 같은 Disk Usage를 처음부터 treemap 보기로 연다(`core.disk_usage.treemap`). */
     async diskUsageTreemap(args?: Record<string, unknown>) {
       await api.diskUsage(args, "treemap");
+    },
+    /** 커서가 폴더 행이면 그 폴더를, 아니면 현재 위치를 treemap으로 연다(`core.disk_usage.treemap_cursor`, 파일 행 컨텍스트 메뉴). */
+    async diskUsageTreemapCursor() {
+      const c = cursorEntry(activeTab(get()));
+      await api.diskUsageTreemap(c && isFolderEntry(c) ? { src: c.path } : undefined);
     },
     /** Disk Usage 탭에서 목록 ↔ treemap을 바꾼다. 스캔·항목은 그대로다(`core.disk_usage.toggle_view`). */
     toggleUsageView() {

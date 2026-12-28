@@ -95,6 +95,7 @@ export const DEFAULT_ACTION_META = [
   { id: "core.flatten", title: "Flatten (하위 파일을 평면 목록으로)", category: "Navigation", scopes: ["pane"], isApplicable: (c) => !c.virtualTab },
   { id: "core.disk_usage", title: "디스크 사용량 분석 (인수: src)", category: "Navigation", scopes: ["pane"] },
   { id: "core.disk_usage.treemap", title: "디스크 사용량 treemap (인수: src)", category: "Navigation", scopes: ["pane"] },
+  { id: "core.disk_usage.treemap_cursor", title: "디스크 사용량 treemap(커서 폴더)", category: "Navigation", scopes: ["pane"] },
   { id: "core.disk_usage.descend", title: "디스크 사용량 treemap에서 폴더 안으로 내려가기", category: "Navigation", scopes: ["pane"], isApplicable: (c) => c.usageTab },
   { id: "core.disk_usage.toggle_view", title: "디스크 사용량 treemap 켜기/전환 (일반 폴더에서는 열기, Disk Usage 탭에서는 목록 ↔ treemap)", category: "View", scopes: ["pane"] },
   { id: "core.search.cancel", title: "검색/분석 취소", category: "Navigation", scopes: ["pane"], isApplicable: (c) => c.searching },

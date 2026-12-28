@@ -23,7 +23,7 @@ describe("파일 행 컨텍스트 메뉴", () => {
     expect(menu()).toBeNull();
     rightClick(1);
     expect(menu()).toBeTruthy();
-    expect(labels()).toEqual(["열기", "다음으로 열기", "여기에 압축…", "압축 풀기", "이동", "복사", "삭제", "이름 바꾸기", "경로 복사", "터미널 열기", "파일 속성 표시"]);
+    expect(labels()).toEqual(["열기", "다음으로 열기", "여기에 압축…", "압축 풀기", "이동", "복사", "삭제", "이름 바꾸기", "경로 복사", "터미널 열기", "디스크 사용량 트리맵", "파일 속성 표시"]);
     expect(within(menu()!).getAllByRole("separator")).toHaveLength(3);
   });
 
@@ -116,6 +116,20 @@ describe("파일 행 컨텍스트 메뉴", () => {
     await user.click(item("터미널 열기"));
     await waitFor(() => expect([...backend.terminals.values()].map((t) => t.cwd)).toEqual(["/home/a/docs"]));
     await waitFor(() => expect(screen.getAllByRole("tablist")[1].textContent).toContain("터미널: docs"));
+  });
+
+  it.each([
+    ["폴더 행에서는 그 폴더를", 0, "/home/a/docs"],
+    ["파일 행에서는 이 패널의 현재 폴더를", 1, "/home/a"],
+  ])("디스크 사용량 트리맵: %s 분석한다", async (_, row, src) => {
+    const backend = seed();
+    const scan = vi.spyOn(backend, "startDiskUsage");
+    const { user } = await renderApp(backend);
+    rightClick(row);
+    await user.click(item("디스크 사용량 트리맵"));
+    expect(menu()).toBeNull();
+    await waitFor(() => expect(scan).toHaveBeenCalledWith(src));
+    expect(await screen.findByRole("img", { name: /treemap|트리맵/i })).toBeTruthy();
   });
 
   it("경로 복사: 여러 항목을 선택했으면 줄바꿈으로 이어 복사한다", async () => {
